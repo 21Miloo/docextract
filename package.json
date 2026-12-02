@@ -1,0 +1,29 @@
+{
+  "name": "docextract",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Document classification and structured extraction pipeline with Claude, built around a measurable eval loop.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "extract": "tsx src/cli.ts extract",
+    "eval": "tsx src/cli.ts eval",
+    "samples": "tsx scripts/generate-samples.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.16.0",
+    "dotenv": "^18.0.10",
+    "pdf-lib": "^1.17.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

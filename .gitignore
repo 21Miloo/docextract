@@ -1,0 +1,16 @@
+node_modules/
+.env
+.env.*
+!.env.example
+
+# Runtime artifacts
+.cache/
+output/
+reports/
+samples/synthetic/
+
+# Real documents never go in the repo
+samples/private/
+
+*.log
+.DS_Store
