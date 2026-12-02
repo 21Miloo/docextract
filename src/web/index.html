@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>docextract</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 1.5V8h4.5M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>docextract</span>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab-button active" data-tab="extract" role="tab" aria-selected="true">Extract</button>
+      <button class="tab-button" data-tab="report" role="tab" aria-selected="false">Eval report</button>
+    </nav>
+    <div id="models" class="models"></div>
+  </header>
+
+  <main>
+    <section id="tab-extract" class="tab active">
+      <div class="layout">
+        <div class="column">
+          <label id="dropzone" class="dropzone" tabindex="0">
+            <input id="file-input" type="file" accept=".pdf,.png,.jpg,.jpeg,.gif,.webp" hidden />
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0-4 4m4-4 4 4M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <strong>Drop a PDF or image</strong>
+            <span>or click to choose a file. It is sent to the Claude API.</span>
+          </label>
+
+          <div class="panel">
+            <div class="panel-title">Synthetic samples <span class="muted">(with ground truth)</span></div>
+            <div id="samples" class="chips"></div>
+          </div>
+
+          <div id="preview" class="panel preview">
+            <div class="placeholder">The document preview appears here.</div>
+          </div>
+        </div>
+
+        <div class="column">
+          <div id="result" class="panel result">
+            <div class="placeholder">
+              Pick a sample or drop a document. The pipeline classifies it, extracts the fields, normalizes and
+              validates them. Samples are also scored against their ground truth.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-report" class="tab">
+      <div id="report"></div>
+    </section>
+  </main>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

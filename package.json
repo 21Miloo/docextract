@@ -10,6 +10,7 @@
   "scripts": {
     "extract": "tsx src/cli.ts extract",
     "eval": "tsx src/cli.ts eval",
+    "ui": "tsx src/server.ts",
     "samples": "tsx scripts/generate-samples.ts",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"

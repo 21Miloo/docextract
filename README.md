@@ -34,9 +34,20 @@ cp .env.example .env          # add ANTHROPIC_API_KEY, or use `ant auth login`
 npm run samples               # synthetic invoices, receipts and other documents, with ground truth
 npm run eval                  # classify + extract + score -> reports/latest.md
 npm run extract -- path/to/file-or-folder
+npm run ui                    # web UI on http://localhost:3000
 ```
 
 `npm test` and `npm run typecheck` need no credentials.
+
+## Web UI
+
+`npm run ui` starts a local page on top of the same pipeline (no extra dependencies, no build step):
+
+- **Extract**: drop a PDF or image, or pick one of the synthetic samples. The page shows the document next to the result: detected type, extracted fields (line items as a table), validation warnings, time, tokens and estimated cost.
+- **Scored samples**: for a synthetic sample, every field is checked against its ground truth. Matches are marked green; mismatches are red and show the expected value.
+- **Eval report**: the latest `npm run eval` run, with accuracy per type, the fields that fail most and the documents to review.
+
+The server listens on `127.0.0.1` only, because each document you send uses your API credits. Set `PORT` to change the port.
 
 ## Results
 
@@ -81,6 +92,9 @@ src/
   cache/         content + configuration addressed cache
   eval/          field diff, aggregation, Markdown report
   pdf/           first-pages trimming for the classifier
+  web/           the web UI (plain HTML, CSS and JS)
+  server.ts      local HTTP server and JSON API for the web UI
+  cli.ts         extract and eval commands
 docs/diagrams/   Excalidraw sources (.excalidraw) and their SVG exports
 scripts/         seeded synthetic sample generator
 tests/           unit and pipeline tests with a fake LLM client

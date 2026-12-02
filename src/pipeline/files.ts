@@ -15,6 +15,11 @@ export function isSupportedFile(filePath: string): boolean {
   return path.extname(filePath).toLowerCase() in MEDIA_TYPES;
 }
 
+/** Media type for a file name, or undefined when the extension is not supported. */
+export function mediaTypeFor(fileName: string): MediaType | undefined {
+  return MEDIA_TYPES[path.extname(fileName).toLowerCase()];
+}
+
 /** Resolves a file or a folder (non-recursive) to the supported files in it, sorted. */
 export function listInputFiles(inputPath: string): string[] {
   const stat = fs.statSync(inputPath);

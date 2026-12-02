@@ -2,16 +2,12 @@ import "dotenv/config";
 import fs from "node:fs";
 import path from "node:path";
 import { parseArgs } from "node:util";
-import { FileCache, NoCache } from "./cache/cache.js";
-import { loadConfig } from "./config.js";
-import { createRegistry } from "./core/registry.js";
-import { documentTypes } from "./documents/index.js";
+import { createDefaultDeps } from "./deps.js";
 import { renderMarkdown } from "./eval/markdown.js";
 import { runEval } from "./eval/runEval.js";
-import { AnthropicClient } from "./llm/anthropic.js";
 import { mapWithConcurrency } from "./pipeline/concurrency.js";
 import { listInputFiles, readInputFile } from "./pipeline/files.js";
-import { processDocument, type DocumentResult, type PipelineDeps } from "./pipeline/pipeline.js";
+import { processDocument, type DocumentResult } from "./pipeline/pipeline.js";
 
 const USAGE = `Usage:
   npm run extract -- <file-or-folder> [--out results.json] [--no-cache]
@@ -47,13 +43,7 @@ async function main(): Promise<void> {
     return;
   }
 
-  const config = loadConfig();
-  const deps: PipelineDeps = {
-    llm: new AnthropicClient(),
-    registry: createRegistry(documentTypes),
-    cache: values["no-cache"] ? new NoCache() : new FileCache(config.cacheDir),
-    settings: config.settings,
-  };
+  const { deps, config } = createDefaultDeps({ noCache: values["no-cache"] });
 
   if (command === "extract") {
     if (!target) throw new Error(`Missing <file-or-folder>.\n\n${USAGE}`);
@@ -83,6 +73,7 @@ async function main(): Promise<void> {
     fs.writeFileSync(path.join("reports", `eval-${stamp}.json`), JSON.stringify(report, null, 2));
     fs.writeFileSync(path.join("reports", `eval-${stamp}.md`), markdown);
     fs.writeFileSync(path.join("reports", "latest.md"), markdown);
+    fs.writeFileSync(path.join("reports", "latest.json"), JSON.stringify(report, null, 2));
 
     console.log(markdown);
     console.log(`Report written to reports/eval-${stamp}.md`);
