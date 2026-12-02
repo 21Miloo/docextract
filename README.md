@@ -4,22 +4,15 @@ Classifies documents (PDF or image) and extracts structured, validated data from
 
 It is the generic, open version of a document-extraction pipeline I first built for a client project: the same architecture, rebuilt around the lessons from that work.
 
-```
-                ┌──────────────┐   first N pages   ┌────────────────────┐
-  document ───▶ │  classifier  │ ─────────────────▶│ cheap model, enum  │──▶ "invoice" | "receipt" | ... | "unknown"
-                └──────────────┘                   └────────────────────┘
-                        │ type
-                        ▼
-                ┌──────────────┐   full document   ┌────────────────────┐
-                │  extractor   │ ─────────────────▶│ structured output  │──▶ raw JSON (as printed)
-                └──────────────┘   + type prompt   │  (Zod schema)      │
-                        │                          └────────────────────┘
-                        ▼
-                normalize (code) ──▶ validate (business rules) ──▶ result + warnings + tokens + cost
-                        │
-                        ▼
-                eval: field-by-field diff vs ground truth ──▶ reports/latest.md
-```
+![docextract architecture](docs/diagrams/architecture.svg)
+
+## How a document flows through the code
+
+Each box is the function that runs at that step, and the file it lives in.
+
+![docextract code flow, function by function](docs/diagrams/pipeline-flow.svg)
+
+Both diagrams are made with [Excalidraw](https://excalidraw.com). To edit one, open its `.excalidraw` file from [`docs/diagrams/`](docs/diagrams) in excalidraw.com, then export it again as SVG.
 
 ## Design decisions
 
@@ -88,6 +81,7 @@ src/
   cache/         content + configuration addressed cache
   eval/          field diff, aggregation, Markdown report
   pdf/           first-pages trimming for the classifier
+docs/diagrams/   Excalidraw sources (.excalidraw) and their SVG exports
 scripts/         seeded synthetic sample generator
 tests/           unit and pipeline tests with a fake LLM client
 ```
